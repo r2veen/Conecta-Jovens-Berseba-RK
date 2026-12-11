@@ -1,0 +1,133 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url('../img/backgoundfundo.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: #0C0C0C;
+    color: #F5EFE6;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: clamp(1rem, 2.2vw, 1.1875rem);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.principal {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+.lado-texto {
+    max-width: 42ch;
+}
+
+.lado-texto h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    line-height: 1.1;
+    color: #FDFBF9;
+}
+
+.lado-texto h2 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: clamp(1.25rem, 3.5vw, 1.65rem);
+    color: #FF991C;
+    letter-spacing: 0.04em;
+}
+
+.texto1 p,
+.texto2 p {
+    margin: 0;
+}
+
+.logos {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.logos a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Colagem de recortes no canto */
+.colagem {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    height: 380px;
+    margin-inline: auto;
+}
+
+.colagem img {
+    position: absolute;
+    mix-blend-mode: lighten;
+    pointer-events: none;
+}
+
+.foto-ministra {
+    width: 56%;
+    top: 0;
+    right: 12%;
+    z-index: 1;
+}
+
+.foto-baixista {
+    width: 46%;
+    bottom: 0;
+    right: 0;
+    z-index: 2;
+}
+
+.foto-adoracao-f {
+    width: 46%;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.foto-adoracao-m {
+    width: 44%;
+    bottom: 0;
+    left: 25%;
+    z-index: 3;
+}
+
+@media (min-width: 768px) {
+    .principal {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 2.5rem 3rem;
+    }
+
+    .lado-texto {
+        align-self: flex-start;
+    }
+
+    .colagem {
+        margin-inline: 0;
+        max-width: 520px;
+        height: 480px;
+        flex-shrink: 0;
+    }
+}
