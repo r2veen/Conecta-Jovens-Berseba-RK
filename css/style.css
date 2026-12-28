@@ -1,3 +1,16 @@
+:root {
+    --preto: #0C0C0C;
+    --card-superficie: #101010;
+    --card-borda: rgba(253, 251, 249, 0.14);
+    --laranja: #FF991C;
+    --laranja-fundo: #FF6A00;
+    --laranja-meio: #FF8C0D;
+    --laranja-claro: #FFC166;
+    --branco: #FDFBF9;
+    --alabastro: #F5EFE6;
+    --texto-suave: rgba(245, 239, 230, 0.78);
+}
+
 *,
 *::before,
 *::after {
@@ -11,8 +24,8 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center center;
-    background-color: #0C0C0C;
-    color: #F5EFE6;
+    background-color: var(--preto);
+    color: var(--alabastro);
     font-family: system-ui, -apple-system, sans-serif;
     font-size: clamp(1rem, 2.2vw, 1.1875rem);
     line-height: 1.6;
@@ -27,69 +40,184 @@ img {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 2rem;
+    gap: 2.5rem;
     min-height: 100vh;
-    padding: 1.5rem;
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 2.5rem;
 }
 
 .lado-texto {
-    max-width: 42ch;
+    max-width: 48ch;
 }
 
 .lado-texto h1 {
     margin: 0 0 1rem;
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    line-height: 1.1;
-    color: #FDFBF9;
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--branco);
 }
 
 .lado-texto h2 {
     margin: 1.5rem 0 0.5rem;
     font-size: clamp(1.25rem, 3.5vw, 1.65rem);
-    color: #FF991C;
+    color: var(--laranja);
     letter-spacing: 0.04em;
 }
 
 .texto1 p,
 .texto2 p {
-    margin: 0;
+    margin: 0 0 0.65rem;
     font-family: 'Roboto Mono', monospace;
     font-weight: 400;
 }
 
-:root {
-    --laranja: #FF991C;
-}
-
+/* Seção dos Cards */
 .acessos {
-    padding: 2rem 0;
+    width: 100%;
+    padding: 2rem 0 1rem;
 }
 
-.acessos h2 {
-    margin: 0 0 2.5rem;
-    font-family: "Anton", Impact, sans-serif;
-    font-weight: 400;
-    font-size: clamp(3rem, 12vw, 4.5rem);
-}
-
+/* Mobile: 1 coluna com row-gap maior para não colidir os pássaros */
 .acessos-grade {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: 1fr;
+    gap: 2.75rem 1.5rem;
     width: 100%;
 }
 
-.card-acesso {
-    padding: 1.75rem;
-    background: rgba(12, 12, 12, 0.8);
-    border: 1px solid rgba(245, 239, 230, 0.2);
+/* Tablet: grade 2x2 */
+@media (min-width: 40rem) {
+    .acessos-grade {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-.card-acesso svg {
+/* Desktop largo: 4 colunas alinhadas (troque para repeat(2, minmax(0, 1fr)) se preferir 2x2 também no desktop) */
+@media (min-width: 72rem) {
+    .acessos-grade {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* Container externo: overflow visible para o pássaro ultrapassar a borda */
+.card-acesso {
+    position: relative;
     display: block;
-    width: 2rem;
-    height: 2rem;
-    margin-bottom: 2rem;
+    min-height: 12.25rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-borda);
+    background: rgba(16, 16, 16, 0.94);
+    color: var(--branco);
+    text-decoration: none;
+    overflow: visible;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-acesso:hover,
+.card-acesso:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(255, 153, 28, 0.5);
+    box-shadow: 0 12px 30px rgba(255, 153, 28, 0.14);
+}
+
+.card-acesso:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 3px;
+}
+
+/* Pássaro da Igreja Berseba no canto superior esquerdo, sobrepondo a borda */
+.card-passaro {
+    position: absolute;
+    top: -26px;
+    left: -10px;
+    width: 48px;
+    height: auto;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Camada interna com overflow hidden para recortar a chama dentro do card */
+.card-fundo {
+    position: absolute;
+    inset: 0;
+    border-radius: 11px;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.card-onda {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    mask-image: linear-gradient(to top right, #000 58%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top right, #000 58%, rgba(0, 0, 0, 0.45) 88%, transparent 100%);
+}
+
+.card-onda path {
+    fill: none;
+    transform-box: view-box;
+    transition: opacity 0.25s ease;
+}
+
+.onda-halo {
+    stroke: var(--laranja-fundo);
+    stroke-width: 46;
+    opacity: 0.34;
+    transform: translateX(-16px);
+    filter: blur(18px);
+}
+
+.onda-meio {
+    stroke: var(--laranja-meio);
+    stroke-width: 22;
+    opacity: 0.6;
+    transform: translateX(-7px);
+    filter: blur(8px);
+}
+
+.onda-nucleo {
+    stroke: var(--laranja);
+    stroke-width: 5.5;
+    opacity: 0.95;
+    filter: blur(0.6px);
+}
+
+.onda-brilho {
+    stroke: var(--laranja-claro);
+    stroke-width: 1.8;
+    opacity: 0.85;
+}
+
+.card-acesso:hover .onda-meio,
+.card-acesso:focus-visible .onda-meio {
+    opacity: 0.8;
+}
+
+/* Área de texto protegida à esquerda da chama */
+.card-conteudo {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    min-height: 12.25rem;
+    padding: 3rem 4.25rem 1.4rem 1.4rem;
+}
+
+.card-icone {
+    display: block;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-bottom: 0.35rem;
     fill: none;
     stroke: var(--laranja);
     stroke-width: 2;
@@ -101,39 +229,58 @@ img {
     margin: 0;
     font-family: "Anton", Impact, sans-serif;
     font-weight: 400;
-    font-size: 1.875rem;
+    font-size: 1.65rem;
+    line-height: 1.1;
+    letter-spacing: 0.03em;
+    color: var(--branco);
 }
 
 .card-acesso p {
-    margin: 0.75rem 0 0;
+    margin: 0;
     font-family: 'Roboto Mono', monospace;
     font-weight: 400;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--texto-suave);
 }
 
-.logos {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1.5rem;
+/* Seta ">" branca no canto inferior direito */
+.card-seta {
+    position: absolute;
+    right: 1.1rem;
+    bottom: 1.25rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    z-index: 2;
+    color: var(--branco);
+    opacity: 0.88;
+    transition: transform 0.25s ease, color 0.25s ease;
 }
 
-.logos a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
+.card-seta svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-
-
+.card-acesso:hover .card-seta,
+.card-acesso:focus-visible .card-seta {
+    transform: translateX(4px);
+    color: var(--laranja);
+}
 
 @media (min-width: 60rem) {
     .principal {
-        flex-direction: row;
-        align-items: center;
+        padding: 3rem 2rem;
     }
 
-    .lado-texto {
-        flex: 1 1 42ch;
+    .card-acesso,
+    .card-conteudo {
+        min-height: 12.8rem;
     }
 }
