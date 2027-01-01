@@ -1,0 +1,85 @@
+:root {
+    --preto: #0C0C0C;
+    --laranja: #FF991C;
+    --laranja-fundo: #FF6A00;
+    --branco: #FDFBF9;
+    --alabastro: #F5EFE6;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--preto) url('../img/backgoundfundo.jpeg') center center / cover no-repeat;
+    color: var(--alabastro);
+    font-family: 'Roboto Mono', monospace;
+    line-height: 1.6;
+}
+
+.principal {
+    width: min(78rem, 100%);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+h1 {
+    margin: 0;
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: clamp(2.5rem, 10vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: var(--laranja);
+}
+
+.voltar {
+    flex: 0 0 auto;
+    color: var(--branco);
+    text-decoration: none;
+    border: 1px solid rgba(253, 251, 249, 0.14);
+    border-radius: 999px;
+    padding: 0.65rem 1rem;
+    transition: 0.25s ease;
+}
+
+.voltar:hover,
+.voltar:focus-visible {
+    color: var(--laranja);
+    border-color: var(--laranja);
+}
+
+.voltar:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 3px;
+}
+
+.conteudo {
+    max-width: 48rem;
+}
+
+.conteudo p {
+    margin: 0;
+    max-width: 48ch;
+    font-size: clamp(1rem, 2.2vw, 1.1875rem);
+    color: var(--alabastro);
+}
+
+@media (min-width: 60rem) {
+    .principal {
+        padding: 3rem 2rem;
+    }
+}
