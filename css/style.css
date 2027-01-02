@@ -129,7 +129,7 @@ img {
     color: var(--branco);
     text-decoration: none;
     overflow: visible;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.2s ease, background-color 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-acesso:hover,
@@ -286,6 +286,41 @@ img {
 .card-acesso:focus-visible .card-seta {
     transform: translateX(4px);
     color: var(--laranja);
+}
+
+.card-acesso:active,
+.card-acesso.card-ativo {
+    background: var(--laranja);
+    border-color: var(--laranja-claro);
+    color: var(--preto);
+    transform: scale(0.98);
+    box-shadow: 0 12px 32px rgba(255, 153, 28, 0.38);
+}
+
+.card-acesso:active .card-fundo,
+.card-acesso.card-ativo .card-fundo {
+    opacity: 0.2;
+}
+
+.card-acesso:active .card-icone,
+.card-acesso.card-ativo .card-icone {
+    stroke: var(--preto);
+}
+
+.card-acesso:active h3,
+.card-acesso.card-ativo h3 {
+    color: var(--preto);
+}
+
+.card-acesso:active p,
+.card-acesso.card-ativo p {
+    color: rgba(12, 12, 12, 0.85);
+}
+
+.card-acesso:active .card-seta,
+.card-acesso.card-ativo .card-seta {
+    color: var(--preto);
+    transform: translateX(4px);
 }
 
 /* Botão de Cadastro abaixo dos cards */

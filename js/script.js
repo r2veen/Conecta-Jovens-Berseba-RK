@@ -64,8 +64,39 @@ function initAnimacaoCards() {
     });
 }
 
+function initCliqueCards() {
+    const cards = document.querySelectorAll('.card-acesso');
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+        card.addEventListener('click', (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            const destino = card.getAttribute('href');
+            if (!destino) return;
+
+            card.classList.add('card-ativo');
+
+            if (card.target === '_blank' || destino.startsWith('#')) {
+                setTimeout(() => card.classList.remove('card-ativo'), 350);
+                return;
+            }
+
+            event.preventDefault();
+            setTimeout(() => {
+                window.location.href = destino;
+            }, 180);
+        });
+    });
+
+    window.addEventListener('pageshow', () => {
+        cards.forEach((card) => card.classList.remove('card-ativo'));
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initMascaraWhatsapp();
     initCadastroForm();
     initAnimacaoCards();
+    initCliqueCards();
 });
