@@ -1,0 +1,217 @@
+:root {
+    --preto: #0C0C0C;
+    --card-superficie: rgba(16, 16, 16, 0.94);
+    --card-borda: rgba(253, 251, 249, 0.14);
+    --laranja: #FF991C;
+    --laranja-fundo: #FF6A00;
+    --laranja-meio: #FF8C0D;
+    --laranja-claro: #FFC166;
+    --branco: #FDFBF9;
+    --alabastro: #F5EFE6;
+    --texto-suave: rgba(245, 239, 230, 0.78);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url('../img/backgoundfundo.jpeg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-color: var(--preto);
+    color: var(--alabastro);
+    font-family: 'Roboto Mono', monospace;
+    font-size: clamp(0.95rem, 2vw, 1.05rem);
+    line-height: 1.6;
+}
+
+.cadastro-pagina {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    max-width: 78rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+}
+
+.cadastro-topo {
+    width: 100%;
+    max-width: 40rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--card-borda);
+    background: var(--card-superficie);
+    color: var(--branco);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-voltar svg {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: var(--laranja);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.btn-voltar:hover,
+.btn-voltar:focus-visible {
+    border-color: var(--laranja);
+    color: var(--laranja);
+    transform: translateX(-2px);
+}
+
+.btn-voltar:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 3px;
+}
+
+.cadastro-card {
+    width: 100%;
+    max-width: 40rem;
+    padding: 2.25rem 2rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-borda);
+    background: var(--card-superficie);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+}
+
+.cadastro-cabecalho {
+    margin-bottom: 1.75rem;
+}
+
+.cadastro-cabecalho h1 {
+    margin: 0 0 0.5rem;
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+    color: var(--branco);
+}
+
+.cadastro-cabecalho p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+}
+
+.cadastro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.campos-duplos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+}
+
+@media (min-width: 36rem) {
+    .campos-duplos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.campo label {
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    color: var(--laranja-claro);
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+    width: 100%;
+    padding: 0.8rem 0.95rem;
+    border-radius: 8px;
+    border: 1px solid var(--card-borda);
+    background: rgba(12, 12, 12, 0.85);
+    color: var(--branco);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: rgba(245, 239, 230, 0.4);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+    outline: none;
+    border-color: var(--laranja);
+    box-shadow: 0 0 0 3px rgba(255, 153, 28, 0.18);
+}
+
+.campo select option {
+    background: var(--preto);
+    color: var(--branco);
+}
+
+.btn-enviar {
+    margin-top: 0.5rem;
+    padding: 0.95rem 1.5rem;
+    border: 1.5px solid var(--laranja);
+    border-radius: 10px;
+    background: var(--laranja);
+    color: var(--preto);
+    font-family: "Anton", Impact, sans-serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-enviar:hover,
+.btn-enviar:focus-visible {
+    transform: translateY(-2px);
+    background: var(--laranja-claro);
+    border-color: var(--laranja-claro);
+    box-shadow: 0 10px 26px rgba(255, 153, 28, 0.28);
+}
+
+.btn-enviar:focus-visible {
+    outline: 2px solid var(--branco);
+    outline-offset: 3px;
+}
+
+.mensagem-sucesso {
+    margin: 0.25rem 0 0;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 153, 28, 0.45);
+    background: rgba(255, 153, 28, 0.12);
+    color: var(--branco);
+    font-size: 0.85rem;
+    text-align: center;
+}

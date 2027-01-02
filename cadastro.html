@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Conecta Jovens Berseba RK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+    <main class="cadastro-pagina">
+        <header class="cadastro-topo">
+            <a href="index.html" class="btn-voltar">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+                <span>Voltar</span>
+            </a>
+        </header>
+
+        <section class="cadastro-card" aria-labelledby="titulo-cadastro">
+            <div class="cadastro-cabecalho">
+                <h1 id="titulo-cadastro">CADASTRO</h1>
+                <p>Preencha seus dados para fazer parte da Conecta Jovens Berseba RK.</p>
+            </div>
+
+            <form id="form-cadastro" class="cadastro-form">
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                </div>
+
+                <div class="campos-duplos">
+                    <div class="campo">
+                        <label for="nascimento">Data de nascimento</label>
+                        <input type="date" id="nascimento" name="nascimento" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="whatsapp">WhatsApp</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="(61) 99999-9999" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="voce@exemplo.com">
+                </div>
+
+                <div class="campo">
+                    <label for="discipulado">Já participa de algum discipulado?</label>
+                    <select id="discipulado" name="discipulado" required>
+                        <option value="" disabled selected>Selecione uma opção</option>
+                        <option value="sim">Sim, já participo</option>
+                        <option value="nao-quero">Não, mas gostaria de participar</option>
+                        <option value="visitante">Sou visitante / quero conhecer</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="observacoes">Observações ou pedido de oração</label>
+                    <textarea id="observacoes" name="observacoes" rows="3" placeholder="Opcional"></textarea>
+                </div>
+
+                <button type="submit" class="btn-enviar">Enviar Cadastro</button>
+                <p id="mensagem-sucesso" class="mensagem-sucesso" hidden>
+                    Cadastro registrado! Em breve entraremos em contato.
+                </p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById('form-cadastro');
+        const msg = document.getElementById('mensagem-sucesso');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            msg.hidden = false;
+            form.reset();
+        });
+    </script>
+</body>
+</html>
